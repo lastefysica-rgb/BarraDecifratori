@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>XP BAR - La Melodia Perduta</title>
+    <style>
+        body {
+            background-color: #0d0d2b;
+            color: #00e5ff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-shadow: 0 0 10px #00e5ff;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* Stile per il nome della squadra */
+        .squadra-name {
+            font-size: 1.8rem;
+            color: #ff00ff; /* Un colore diverso per evidenziare il nome */
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        /* Contenitore della Barra */
+        .xp-container {
+            width: 80%;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid #00e5ff;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+        }
+
+        /* La Barra Colorata */
+        #xp-inner {
+            width: 0%; /* Inizia da 0 */
+            height: 100%;
+            background: linear-gradient(90deg, #00e5ff, #00ff88);
+            transition: width 0.5s ease-in-out;
+            box-shadow: inset 0 0 15px white;
+        }
+
+        .controls { margin-top: 30px; display: flex; gap: 15px; }
+
+        button {
+            background: transparent;
+            color: #00e5ff;
+            border: 2px solid #00e5ff;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00e5ff;
+            color: #0d0d2b;
+        }
+
+        #status { font-size: 1.5rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>HARMONIC CODE: BARRA XP</h1>
+    
+    <div class="squadra-name">SQUADRA ATTIVA: Decifratori di codici</div>
+
+    <div id="status">XP Totali: 0%</div>
+
+    <div class="xp-container">
+        <div id="xp-inner"></div>
+    </div>
+
+    <div class="controls">
+        <button onclick="updateXP(10)">+10% XP (Sfida Superata)</button>
+        <button onclick="updateXP(5)">+5% XP (Collaborazione)</button>
+        <button onclick="resetXP()">Reset</button>
+    </div>
+
+    <script>
+        let currentXP = 0;
+
+        function updateXP(amount) {
+            currentXP += amount;
+            if (currentXP > 100) currentXP = 100;
+            
+            const bar = document.getElementById('xp-inner');
+            const status = document.getElementById('status');
+            
+            bar.style.width = currentXP + '%';
+            status.innerText = `XP Totali: ${currentXP}%`;
+
+            if (currentXP === 100) {
+                status.innerText = "MISSIONE COMPIUTA: MELODIA RIPRISTINATA!";
+                status.style.color = "#00ff88";
+            }
+        }
+
+        function resetXP() {
+            currentXP = 0;
+            document.getElementById('xp-inner').style.width = '0%';
+            document.getElementById('status').innerText = "XP Totali: 0%";
+            document.getElementById('status').style.color = "#00e5ff";
+        }
+    </script>
+</body>
+</html>
